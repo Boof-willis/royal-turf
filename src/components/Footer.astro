@@ -1,0 +1,91 @@
+---
+const services = [
+  { href: '#', label: 'Putting Greens' },
+  { href: '#', label: 'Residential Turf' },
+  { href: '#', label: 'Commercial' },
+  { href: '#', label: 'Curbing' },
+  { href: '#', label: 'Landscaping' },
+];
+
+const company = [
+  { href: '#about', label: 'About Us' },
+  { href: '#gallery', label: 'Project Gallery' },
+  { href: '#faq', label: 'FAQs' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<footer class="bg-brand-dark text-white pt-20 pb-10 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div class="col-span-1 md:col-span-1">
+        <a href="/" class="flex items-center gap-2 mb-6">
+          <div class="w-8 h-8 bg-brand-green text-white flex items-center justify-center rounded-lg">
+            <iconify-icon icon="solar:crown-linear" width="20"></iconify-icon>
+          </div>
+          <span class="font-medium tracking-tight text-lg">ROYAL TURF</span>
+        </a>
+        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+          Utah's premier artificial turf and putting green installation experts. Quality you can stand on.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="text-slate-400 hover:text-brand-gold transition-colors" aria-label="Instagram">
+            <iconify-icon icon="cib:instagram" width="20"></iconify-icon>
+          </a>
+          <a href="#" class="text-slate-400 hover:text-brand-gold transition-colors" aria-label="Facebook">
+            <iconify-icon icon="cib:facebook" width="20"></iconify-icon>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-medium text-white mb-6">Services</h4>
+        <ul class="space-y-4 text-sm text-slate-400">
+          {services.map((item) => (
+            <li>
+              <a href={item.href} class="hover:text-white transition-colors">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-medium text-white mb-6">Company</h4>
+        <ul class="space-y-4 text-sm text-slate-400">
+          {company.map((item) => (
+            <li>
+              <a href={item.href} class="hover:text-white transition-colors">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-medium text-white mb-6">Contact</h4>
+        <ul class="space-y-4 text-sm text-slate-400">
+          <li class="flex items-center gap-3">
+            <iconify-icon icon="solar:phone-linear" class="text-brand-gold"></iconify-icon>
+            (385) 204-6344
+          </li>
+          <li class="flex items-center gap-3">
+            <iconify-icon icon="solar:letter-linear" class="text-brand-gold"></iconify-icon>
+            info@royal-turf.com
+          </li>
+          <li class="flex items-center gap-3">
+            <iconify-icon icon="solar:map-point-linear" class="text-brand-gold"></iconify-icon>
+            Utah Statewide
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-slate-500">© {new Date().getFullYear()} Royal Turf Utah. All rights reserved.</p>
+      <div class="flex gap-6 text-xs text-slate-500">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+

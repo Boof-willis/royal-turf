@@ -1,0 +1,44 @@
+---
+const navLinks = [
+  { href: '#services', label: 'Services' },
+  { href: '#gallery', label: 'Gallery' },
+  { href: '#about', label: 'About' },
+  { href: '#faq', label: 'FAQ' },
+];
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/50">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 group">
+      <div class="w-8 h-8 bg-brand-green text-white flex items-center justify-center rounded-lg">
+        <iconify-icon icon="solar:crown-linear" width="20"></iconify-icon>
+      </div>
+      <span class="font-medium text-slate-900 tracking-tight text-lg group-hover:opacity-80 transition-opacity">ROYAL TURF</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <div class="hidden md:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <a href={link.href} class="text-sm font-medium text-slate-500 hover:text-brand-green transition-colors">
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <!-- CTA & Mobile Menu -->
+    <div class="flex items-center gap-4">
+      <a href="tel:3852046344" class="hidden lg:flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-brand-green">
+        <iconify-icon icon="solar:phone-calling-linear" width="18"></iconify-icon>
+        (385) 204-6344
+      </a>
+      <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-brand-green hover:bg-[#143620] rounded-full transition-all shadow-sm hover:shadow-md focus:ring-2 focus:ring-offset-2 focus:ring-brand-green">
+        Free Estimate
+      </a>
+      <button class="md:hidden p-2 text-slate-600" aria-label="Open menu">
+        <iconify-icon icon="solar:hamburger-menu-linear" width="24"></iconify-icon>
+      </button>
+    </div>
+  </div>
+</nav>
+

@@ -1,0 +1,19 @@
+---
+interface Props {
+  question: string;
+  answer: string;
+}
+
+const { question, answer } = Astro.props;
+---
+
+<details class="group bg-white rounded-xl border border-slate-200 overflow-hidden open:ring-1 open:ring-brand-green/20">
+  <summary class="flex items-center justify-between p-6 cursor-pointer list-none text-slate-900 font-medium">
+    <span>{question}</span>
+    <iconify-icon icon="solar:alt-arrow-down-linear" class="text-slate-400 group-open:rotate-180 transition-transform"></iconify-icon>
+  </summary>
+  <div class="px-6 pb-6 text-sm text-slate-500 leading-relaxed">
+    {answer}
+  </div>
+</details>
+
