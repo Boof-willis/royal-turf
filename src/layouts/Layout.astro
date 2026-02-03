@@ -6,7 +6,7 @@ interface Props {
 
 const { 
   title, 
-  description = "Utah's premier artificial turf and luxury putting green installers. Residential turf, curbing, and landscaping done right." 
+    description = "Utah's premium artificial turf installer. 15-year warranty, 3-day installation, flexible financing. Serving Highland, Alpine & Utah County. Get your free quote." 
 } = Astro.props;
 ---
 
@@ -17,6 +17,25 @@ const {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Royal Turf Utah",
+      "image": "https://royal-turf.com/RT-green.svg",
+      "telephone": "(385) 204-6344",
+      "email": "info@royal-turf.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Highland",
+        "addressRegion": "UT",
+        "addressCountry": "US"
+      },
+      "areaServed": ["Highland", "Alpine", "Lehi", "American Fork", "Provo", "Orem", "Utah County"],
+      "priceRange": "$$"
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   
   <!-- Fonts: Inter -->
@@ -24,27 +43,133 @@ const {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" is:inline></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" is:inline></script>
+  
   <!-- Iconify -->
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" is:inline></script>
 </head>
-<body class="bg-slate-50 text-slate-600 font-sans antialiased selection:bg-brand-gold selection:text-white">
+<body class="antialiased selection:bg-[#2C3E35] selection:text-white text-stone-800 bg-stone-50 font-sans">
   <slot />
+  
+  <script is:inline>
+    // Global Animation Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Helper function to split text for masked reveal
+      function splitTextForReveal(element) {
+          const text = element.textContent.trim();
+          const words = text.split(' ');
+          element.textContent = ''; 
+          
+          words.forEach(word => {
+              const wrapper = document.createElement('span');
+              wrapper.classList.add('word-wrapper');
+              wrapper.style.display = 'inline-block';
+              wrapper.style.overflow = 'hidden';
+              wrapper.style.verticalAlign = 'bottom';
+              wrapper.style.paddingBottom = '8px';
+              wrapper.style.marginRight = '0.25em';
+              
+              const inner = document.createElement('span');
+              inner.classList.add('word-inner');
+              inner.style.display = 'inline-block';
+              inner.style.transform = 'translateY(110%)';
+              inner.textContent = word + '\u00A0';
+              
+              wrapper.appendChild(inner);
+              element.appendChild(wrapper);
+          });
+      }
+
+      // 2. Apply Split Logic
+      const revealElements = document.querySelectorAll('.reveal-text');
+      
+      revealElements.forEach(element => {
+          splitTextForReveal(element);
+          const innerWords = element.querySelectorAll('.word-inner');
+          
+          gsap.to(innerWords, {
+              y: 0,
+              duration: 1.2,
+              stagger: 0.05,
+              ease: "power4.out",
+              scrollTrigger: {
+                  trigger: element,
+                  start: "top 85%", 
+                  toggleActions: "play none none reverse" 
+              }
+          });
+      });
+
+      // 4. Fade Up Animation
+      const fadeUpElements = document.querySelectorAll('.fade-up');
+      fadeUpElements.forEach(element => {
+          gsap.fromTo(element, 
+              { opacity: 0, y: 30 },
+              {
+                  opacity: 1,
+                  y: 0,
+                  duration: 1,
+                  ease: "power3.out",
+                  scrollTrigger: {
+                      trigger: element,
+                      start: "top 85%",
+                      toggleActions: "play none none reverse"
+                  }
+              }
+          );
+      });
+
+      // 5. Image Reveal Animation (Scale Down)
+      const imageRevealElements = document.querySelectorAll('.image-reveal');
+      imageRevealElements.forEach(element => {
+          gsap.fromTo(element,
+              { scale: 1.1, opacity: 0.8 },
+              {
+                  scale: 1,
+                  opacity: 1,
+                  duration: 1.5,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                      trigger: element,
+                      start: "top 80%",
+                      scrub: 1
+                  }
+              }
+          );
+      });
+
+      // 6. Staggered List Animation
+      const staggerLists = document.querySelectorAll('.stagger-list');
+      staggerLists.forEach(list => {
+          const items = list.children;
+          gsap.fromTo(items,
+              { opacity: 0, y: 20 },
+              {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.8,
+                  stagger: 0.1,
+                  ease: "power3.out",
+                  scrollTrigger: {
+                      trigger: list,
+                      start: "top 85%"
+                  }
+              }
+          );
+      });
+    });
+  </script>
 </body>
 </html>
 
 <style is:global>
-  body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .snap-x { scroll-snap-type: x mandatory; }
+  .snap-center { scroll-snap-align: center; }
 </style>
 

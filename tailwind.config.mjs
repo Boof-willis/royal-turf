@@ -5,10 +5,11 @@ export default {
     extend: {
       colors: {
         brand: {
-          green: '#1a472a',
-          gold: '#c9a227',
-          dark: '#0f172a',
-          light: '#f8fafc',
+          dark: '#2C3E35',
+          light: '#D4E8B0',
+          cream: '#F5F5F4',
+          green: '#2C3E35', // Mapping old name to new value for safety
+          gold: '#D4E8B0',  // Mapping old name to new value for safety
         }
       },
       fontFamily: {
