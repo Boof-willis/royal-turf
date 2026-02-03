@@ -49,6 +49,9 @@ const {
   
   <!-- Iconify -->
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" is:inline></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" is:inline></script>
 </head>
 <body class="antialiased selection:bg-[#2C3E35] selection:text-white text-stone-800 bg-stone-50 font-sans">
   <slot />
@@ -167,6 +170,11 @@ const {
               }
           );
       });
+      
+      // 7. Initialize Lucide Icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
     });
   </script>
 </body>
