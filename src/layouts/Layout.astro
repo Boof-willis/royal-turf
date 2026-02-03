@@ -61,26 +61,32 @@ const {
       // 1. Helper function to split text for masked reveal
       function splitTextForReveal(element) {
           const text = element.textContent.trim();
-          const words = text.split(' ');
+          const words = text.split(/\s+/); // Use regex to split by any whitespace and filter out empty strings
           element.textContent = ''; 
           
-          words.forEach(word => {
+          words.forEach((word, index) => {
               const wrapper = document.createElement('span');
               wrapper.classList.add('word-wrapper');
               wrapper.style.display = 'inline-block';
               wrapper.style.overflow = 'hidden';
               wrapper.style.verticalAlign = 'bottom';
               wrapper.style.paddingBottom = '8px';
-              wrapper.style.marginRight = '0.25em';
+              wrapper.style.marginLeft = '0'; // Explicitly reset any margins
+              wrapper.style.marginRight = '0';
               
               const inner = document.createElement('span');
               inner.classList.add('word-inner');
               inner.style.display = 'inline-block';
               inner.style.transform = 'translateY(110%)';
-              inner.textContent = word + '\u00A0';
+              inner.textContent = word;
               
               wrapper.appendChild(inner);
               element.appendChild(wrapper);
+
+              // Add a regular space after the word (except the last one)
+              if (index < words.length - 1) {
+                  element.appendChild(document.createTextNode(' '));
+              }
           });
       }
 

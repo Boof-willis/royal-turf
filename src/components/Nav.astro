@@ -7,32 +7,156 @@ const navLinks = [
 ];
 ---
 
-<nav class="fixed top-0 w-full z-[100] px-6 py-6 flex justify-between items-center text-white">
-  <!-- Logo -->
-  <a href="/" class="block relative z-[101]">
+<nav 
+  id="main-nav"
+  class="fixed top-0 w-full z-[100] px-4 py-4 flex justify-between items-center transition-all duration-300"
+>
+  <!-- Logo (shrunk from h-10 to h-8) -->
+  <a href="/" class="block relative z-[110]">
     <img 
+      id="nav-logo-white"
       src="/RT-white.svg" 
       alt="Royal Turf" 
-      class="h-10 w-auto"
+      class="h-8 md:h-9 w-auto drop-shadow-md transition-opacity duration-300"
+    />
+    <img 
+      id="nav-logo-dark"
+      src="/RT-green.svg" 
+      alt="Royal Turf" 
+      class="h-8 md:h-9 w-auto absolute top-0 left-0 opacity-0 transition-opacity duration-300"
     />
   </a>
 
   <!-- Desktop Links -->
-  <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-tight bg-stone-900/10 backdrop-blur-md px-6 py-3 rounded-full border border-white/10">
+  <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-tight bg-black/20 backdrop-blur-md px-4 py-3 rounded-full border border-white/20 text-white transition-all duration-300">
     {navLinks.map((link) => (
-      <a href={link.href} class="hover:opacity-70 transition text-white">
+      <a href={link.href} class="hover:opacity-70 transition">
         {link.label}
       </a>
     ))}
   </div>
 
-  <!-- CTA -->
-  <div class="flex items-center gap-4">
-    <a href="tel:3852046344" class="hidden lg:block text-sm font-medium hover:opacity-70 transition text-white">
+  <!-- Right side (Phone + Hamburger) -->
+  <div class="flex items-center gap-4 relative z-[110]">
+    <a id="nav-phone" href="tel:3852046344" class="hidden sm:block text-sm font-medium hover:opacity-70 transition text-white drop-shadow-sm">
       (385) 204-6344
     </a>
-    <a href="#contact" class="bg-white text-stone-950 px-5 py-2.5 rounded-full text-xs font-bold hover:bg-stone-200 transition">
-      Get Quote
+    
+    <!-- Hamburger Button -->
+    <button 
+      id="mobile-menu-btn"
+      class="flex flex-col gap-1.5 justify-center items-center w-10 h-10 rounded-full bg-black/20 backdrop-blur-md border border-white/20 text-white transition-all duration-300"
+      aria-label="Toggle Menu"
+    >
+      <span class="w-5 h-0.5 bg-current transition-all duration-300 origin-center" id="bar-1"></span>
+      <span class="w-5 h-0.5 bg-current transition-all duration-300 origin-center" id="bar-2"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div 
+    id="mobile-drawer"
+    class="fixed inset-0 bg-brand-dark/95 backdrop-blur-xl z-[105] flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-500 ease-in-out"
+  >
+    {navLinks.map((link) => (
+      <a href={link.href} class="mobile-nav-link text-3xl font-light text-white hover:text-brand-light transition-colors">
+        {link.label}
+      </a>
+    ))}
+    <a href="tel:3852046344" class="mobile-nav-link text-xl font-medium text-brand-light mt-4">
+      (385) 204-6344
+    </a>
+    <a href="#contact" class="mobile-nav-link px-10 py-4 bg-white text-brand-dark rounded-full font-bold text-xl">
+      Get Free Quote
     </a>
   </div>
 </nav>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.getElementById('main-nav');
+    const logoWhite = document.getElementById('nav-logo-white');
+    const logoDark = document.getElementById('nav-logo-dark');
+    const navLinksPill = document.getElementById('nav-links');
+    const navPhone = document.getElementById('nav-phone');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const bar1 = document.getElementById('bar-1');
+    const bar2 = document.getElementById('bar-2');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    
+    let isMenuOpen = false;
+
+    const toggleMenu = () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileDrawer.classList.remove('translate-x-full');
+        bar1.style.transform = 'translateY(4px) rotate(45deg)';
+        bar2.style.transform = 'translateY(-4px) rotate(-45deg)';
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileDrawer.classList.add('translate-x-full');
+        bar1.style.transform = 'none';
+        bar2.style.transform = 'none';
+        document.body.style.overflow = '';
+      }
+    };
+
+    mobileMenuBtn.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+    
+    const handleScroll = () => {
+      const scrolled = window.scrollY > 50;
+      
+      if (scrolled) {
+        nav.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+        nav.classList.remove('py-4');
+        logoWhite.classList.add('opacity-0');
+        logoDark.classList.remove('opacity-0');
+        
+        if (navLinksPill) {
+          navLinksPill.classList.remove('bg-black/20', 'border-white/20', 'text-white');
+          navLinksPill.classList.add('bg-stone-100', 'border-stone-200', 'text-stone-800');
+        }
+        
+        navPhone.classList.remove('text-white', 'drop-shadow-sm');
+        navPhone.classList.add('text-stone-800');
+
+        mobileMenuBtn.classList.remove('bg-black/20', 'border-white/20', 'text-white');
+        mobileMenuBtn.classList.add('bg-stone-100', 'border-stone-200', 'text-stone-800');
+      } else {
+        nav.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+        nav.classList.add('py-4');
+        logoWhite.classList.remove('opacity-0');
+        logoDark.classList.add('opacity-0');
+        
+        if (navLinksPill) {
+          navLinksPill.classList.add('bg-black/20', 'border-white/20', 'text-white');
+          navLinksPill.classList.remove('bg-stone-100', 'border-stone-200', 'text-stone-800');
+        }
+        
+        navPhone.classList.add('text-white', 'drop-shadow-sm');
+        navPhone.classList.remove('text-stone-800');
+
+        mobileMenuBtn.classList.add('bg-black/20', 'border-white/20', 'text-white');
+        mobileMenuBtn.classList.remove('bg-stone-100', 'border-stone-200', 'text-stone-800');
+      }
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+  });
+</script>
+
+<style>
+  #main-nav a img:last-child {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+  
+  #main-nav > a:first-child {
+    position: relative;
+  }
+</style>
