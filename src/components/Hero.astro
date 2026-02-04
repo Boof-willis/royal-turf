@@ -15,34 +15,40 @@
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-[6]"></div>
   </div>
   
-  <div class="flex flex-col md:px-12 md:pb-24 text-white px-4 pb-12 absolute top-0 right-0 bottom-0 left-0 justify-center items-center z-10 pt-32 text-center">
-    <div class="max-w-4xl mx-auto w-full flex flex-col items-center gap-8 md:gap-12 -mt-5">
-      <div class="flex flex-col items-center">
-        <div class="flex items-center gap-2 mb-4 md:mb-6 opacity-80 justify-center">
+  <div class="flex flex-col md:px-12 md:pb-24 text-white px-4 pb-12 absolute top-0 right-0 bottom-0 left-0 z-10 pt-32 justify-center lg:justify-end">
+    <div class="max-w-7xl mx-auto w-full flex flex-col items-center lg:grid lg:grid-cols-2 lg:gap-12 lg:items-end -mt-5 lg:mt-0">
+      
+      <!-- Left Column (Desktop) / Top (Mobile) -->
+      <div class="flex flex-col items-center lg:items-start w-full">
+        <div class="flex items-center gap-2 mb-4 md:mb-6 opacity-80 justify-center lg:justify-start">
           <div class="w-2 h-2 rounded-full bg-brand-light animate-pulse"></div>
           <span class="text-[10px] md:text-xs font-medium tracking-wide uppercase">Serving All of Salt Lake and Utah County</span>
         </div>
         <!-- Animated Reveal Text -->
-        <h1 class="reveal-text leading-[1] md:text-8xl text-6xl sm:text-7xl tracking-tighter mb-4 md:mb-6 font-light pb-2 md:pb-4 drop-shadow-2xl w-full text-center">
+        <h1 class="reveal-text leading-[1] md:text-8xl text-6xl sm:text-7xl tracking-tighter mb-4 md:mb-6 font-light pb-2 md:pb-4 drop-shadow-2xl w-full text-center lg:text-left">
           Utah's Finest Artificial Turf
         </h1>
       </div>
-      <div class="flex flex-col items-center gap-6 md:gap-8 max-w-2xl">
-        <h2 class="text-lg md:text-2xl font-light leading-relaxed opacity-90 drop-shadow-lg text-center">
+
+      <!-- Right Column (Desktop) / Bottom (Mobile) -->
+      <div class="flex flex-col items-center lg:items-end justify-end gap-6 md:gap-8 w-full">
+        <h2 class="text-lg md:text-2xl font-light leading-relaxed opacity-90 drop-shadow-lg text-center lg:text-right max-w-xl">
           Precision installed. 15-year warranty. <br class="sm:hidden" /> Zero maintenance.
         </h2>
-        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto fade-up justify-center px-4 sm:px-0">
-          <a href="#contact" class="group flex items-center justify-between gap-3 bg-white text-stone-950 pl-8 pr-2 py-2 rounded-full transition hover:bg-stone-200 order-1 w-full sm:w-auto">
-            <span class="text-base md:text-lg font-bold flex-1 text-center ml-8">Get Free Quote</span>
+        
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-end px-4 sm:px-0">
+          <a href="#contact" class="group flex items-center justify-between lg:justify-start gap-3 bg-white text-stone-950 pl-6 pr-2 py-2 rounded-full transition hover:bg-stone-200 order-1 w-full sm:w-auto">
+            <span class="text-base md:text-lg font-bold flex-1 lg:flex-none text-center lg:text-left">Get Free Quote</span>
             <div class="w-10 h-10 md:w-12 md:h-12 bg-stone-950 rounded-full flex items-center justify-center text-white group-hover:rotate-45 transition duration-300 shrink-0">
               <iconify-icon icon="solar:arrow-right-linear" width="20"></iconify-icon>
             </div>
           </a>
-          <a href="#gallery" class="px-8 py-4 rounded-full border border-white/20 hover:bg-white/10 transition text-base md:text-lg font-medium flex items-center justify-center gap-2 order-2 w-full sm:w-auto">
+          <a href="#gallery" class="lg:hidden px-8 py-4 rounded-full border border-white/20 hover:bg-white/10 transition text-base md:text-lg font-medium flex items-center justify-center gap-2 order-2 w-full sm:w-auto">
             View Gallery
           </a>
         </div>
       </div>
+
     </div>
     
     <div class="absolute bottom-8 left-0 right-0 max-w-7xl mx-auto px-4 w-full flex flex-wrap justify-between gap-y-4 text-[10px] font-medium uppercase tracking-widest opacity-50 border-t border-white/20 pt-6">
